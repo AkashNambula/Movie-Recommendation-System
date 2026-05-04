@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Movie Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Indie Movie Recommender</h1>
+            <p>Enter your User ID to get personalized recommendations by genre, and see how they compare to global popularity.</p>
+        </header>
+
+        <section class="form-section">
+            <form id="recommender-form">
+                <input type="number" id="user-id" min="1" max="200" placeholder="Enter User ID (1-200)" required>
+                <button type="submit">Get Recommendations</button>
+            </form>
+            <div id="loading" class="hidden">Crunching the numbers...</div>
+            <div id="error" class="hidden error-message"></div>
+        </section>
+
+        <section class="results-section hidden" id="results">
+            <div class="columns">
+                <!-- Personalized -->
+                <div class="column">
+                    <h2>Personalized For You</h2>
+                    <p class="subtitle">Based on your similarity to other users</p>
+                    <ul id="personalized-list" class="movie-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <!-- Popularity Baseline -->
+                <div class="column">
+                    <h2>Global Popularity Baseline</h2>
+                    <p class="subtitle">Top 5 most rated movies</p>
+                    <ol id="popularity-list" class="movie-list">
+                        <!-- Populated by JS -->
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="/static/script.js?v=2"></script>
+</body>
+</html>
